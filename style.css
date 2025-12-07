@@ -1,0 +1,474 @@
+/* ================================== */
+/* 🌙 DAY/NIGHT THEME SWITCHER     */
+/* ================================== */
+
+/* ---------------------------------- */
+/* 1. Root Color Variables          */
+/* ---------------------------------- */
+
+:root {
+    /* Day Mode Colors - Bright Sky */
+    --bg-color: linear-gradient(180deg, #FFB347 0%, #87CEEB 30%, #E0F6FF 60%, #FFD700 100%);
+    --text-color: #6d4c41; /* A warm, sweet brown tone */
+    --toggle-color: #ccc;
+    --toggle-active-color: #FFD700;
+    --accent-color: #FFA500;
+    
+    /* Animation Speeds */
+    --transition-speed: 0.6s;
+}
+
+/* Night Mode Colors - Dark Sky & Stars */
+body.dark-mode {
+    --bg-color: linear-gradient(180deg, #0a0e27 0%, #1a1a3e 50%, #0f0f1e 100%);
+    --text-color: #e0e0e0;
+    --toggle-active-color: #FFD700;
+    --accent-color: #00d4ff;
+}
+
+/* ---------------------------------- */
+/* 2. Base Styling                  */
+/* ---------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Day: Bright clouds and sun rays */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(255, 200, 0, 0.3) 0%, transparent 60%),
+        radial-gradient(circle at 20% 70%, rgba(255, 255, 255, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    transition: background var(--transition-speed) ease;
+}
+
+/* Night: Stars */
+/* The ::before pseudo-element is now only for day-mode sun rays */
+body.dark-mode::before {
+    background: none; /* Remove static stars */
+}
+
+/* Day: Sun */
+body::after {
+    content: '☀️';
+    position: fixed;
+    top: 10%;
+    right: 5%;
+    font-size: 80px;
+    opacity: 0.8;
+    z-index: 1;
+    animation: sunGlow 3s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 200, 0, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 30px rgba(255, 150, 0, 0.8));
+    }
+}
+
+/* Night: Moon */
+body.dark-mode::after {
+    content: '🌙';
+    top: 10%;
+    right: 5%;
+    font-size: 80px;
+    opacity: 0.9;
+    animation: moonGlow 3s ease-in-out infinite;
+}
+
+@keyframes moonGlow {
+    0%, 100% {
+        filter: grayscale(1) brightness(3) drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    }
+    50% {
+        filter: grayscale(1) brightness(3) drop-shadow(0 0 25px rgba(255, 255, 255, 0.8));
+    }
+}
+
+/* ---------------------------------- */
+/* Dynamic Starfield Styling        */
+/* ---------------------------------- */
+
+#star-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+    box-shadow: 0 0 5px 1px white;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+/* ---------------------------------- */
+/* Cloud Animations                 */
+/* ---------------------------------- */
+
+.clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    box-shadow: 0 0 20px 10px rgba(255, 255, 255, 0.4);
+    animation: moveClouds 25s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+}
+
+.cloud-1 { width: 200px; height: 60px; top: 15%; animation-duration: 30s; }
+.cloud-1::before { width: 100px; height: 100px; top: -40px; left: 20px; }
+.cloud-1::after { width: 120px; height: 80px; top: -20px; right: 10px; }
+
+.cloud-2 { width: 250px; height: 80px; top: 30%; animation-duration: 45s; animation-delay: -5s; }
+.cloud-2::before { width: 130px; height: 130px; top: -60px; left: 30px; }
+.cloud-2::after { width: 150px; height: 100px; top: -40px; right: 20px; }
+
+.cloud-3 { width: 180px; height: 50px; top: 50%; animation-duration: 40s; animation-delay: -10s; }
+.cloud-3::before { width: 90px; height: 90px; top: -30px; left: 15px; }
+.cloud-3::after { width: 110px; height: 70px; top: -20px; right: 5px; }
+
+.cloud-4 { width: 220px; height: 70px; top: 70%; animation-duration: 35s; animation-delay: -15s; }
+.cloud-4::before { width: 110px; height: 110px; top: -50px; left: 25px; }
+.cloud-4::after { width: 130px; height: 90px; top: -30px; right: 15px; }
+
+.cloud-5 { width: 300px; height: 90px; top: 85%; animation-duration: 50s; animation-delay: -20s; }
+.cloud-5::before { width: 150px; height: 150px; top: -70px; left: 40px; }
+.cloud-5::after { width: 170px; height: 110px; top: -50px; right: 30px; }
+
+@keyframes moveClouds {
+    0% {
+        transform: translateX(-250px);
+    }
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+/* Adjust cloud appearance in night mode */
+body.dark-mode .cloud {
+    background: rgba(200, 200, 220, 0.1);
+    box-shadow: 0 0 20px 10px rgba(200, 200, 220, 0.05);
+}
+
+body.dark-mode .cloud::before,
+body.dark-mode .cloud::after {
+    background: rgba(200, 200, 220, 0.1);
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+    z-index: 2;
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+    }
+}
+
+p {
+    font-size: 1.3em;
+    line-height: 1.8;
+    margin: 20px 0;
+    opacity: 0.9;
+    animation: fadeIn 1s ease-out 0.3s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------------------------------- */
+/* 3. Toggle Switch Styling         */
+/* ---------------------------------- */
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 80px;
+    height: 40px;
+    margin-bottom: 50px;
+    animation: bounce 0.8s ease-out;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--toggle-color);
+    transition: background-color var(--transition-speed) ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 32px;
+    width: 32px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: transform var(--transition-speed) ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Day symbol */
+.slider:after {
+    content: "☀️";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+/* When the switch is active */
+input:checked + .slider {
+    background-color: var(--toggle-active-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(40px);
+}
+
+/* Night symbol */
+input:checked + .slider:after {
+    content: "🌙";
+    left: 52px;
+    opacity: 1;
+}
+
+/* Round the corners of the switch */
+.slider.round {
+    border-radius: 40px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Hover effect */
+.toggle-switch:hover .slider {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+.toggle-switch:hover .slider:before {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------------------------- */
+/* 4. Message Box Styling           */
+/* ---------------------------------- */
+
+#message-box {
+    margin-top: 30px;
+    font-size: 1.4em;
+    font-weight: 600;
+    padding: 20px 30px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-hidden {
+    opacity: 0;
+    transform: scale(0.5) rotateY(90deg);
+    pointer-events: none;
+}
+
+.message-show {
+    animation: messagePopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes messagePopIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotateY(90deg);
+    }
+    60% {
+        transform: scale(1.1) rotateY(0deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+/* Message text animation */
+#fun-message {
+    animation: textShine 1s ease-in-out;
+}
+
+@keyframes textShine {
+    0% {
+        text-shadow: 0 0 0px currentColor;
+        transform: scale(0.8);
+    }
+    50% {
+        text-shadow: 0 0 20px currentColor;
+        transform: scale(1.05);
+    }
+    100% {
+        text-shadow: 0 0 0px currentColor;
+        transform: scale(1);
+    }
+}
+
+/* ---------------------------------- */
+/* 5. Responsive Design             */
+/* ---------------------------------- */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+
+    p {
+        font-size: 1.1em;
+    }
+
+    #message-box {
+        font-size: 1.1em;
+        padding: 15px 20px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+}
+
+.footer-note {
+    margin-top: 40px;
+}
+
+.footer-note p {
+    font-size: 0.9em;
+    color: var(--text-color);
+    /* The fadeIn animation from the generic 'p' selector will still apply */
+}
